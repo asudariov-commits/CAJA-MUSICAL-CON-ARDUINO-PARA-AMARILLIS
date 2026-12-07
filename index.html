@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Voces de Amarilis — Workbench Dual-MCU (AVR + RISC-V)</title>
+  <title>Voces de Amarilis — Historia, Poesía y Cultura de Huánuco</title>
   <meta
     name="description"
-    content="Workbench técnico interactivo del Proyecto Voces de Amarilis: Reproductor multimedia Dual-MCU Arduino Nano + ESP32-C3 + DFPlayer Mini + OLED SSD1306 + PAM8610 BTL."
+    content="Experiencia cultural interactiva dedicada a Amarilis (María de Rojas y Garay), su célebre Epístola a Belardo y la identidad viva del distrito de Amarilis en Huánuco."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,700&family=JetBrains+Mono:wght@400;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="sidebar-collapsed">
-  <!-- Decorative Background PCB Traces -->
-  <svg class="pcb-bg-layer" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+  <!-- Decorative Background Literary Filigree Traces -->
+  <svg class="filigree-bg-layer" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
     <g stroke="#d3bea3" stroke-width="1.5" fill="none">
       <path d="M 0 110 H 190 L 230 150 H 430" />
       <circle cx="430" cy="150" r="4" fill="#f6eddd" />
@@ -28,15 +28,16 @@
       <circle cx="310" cy="680" r="4" fill="#f6eddd" />
       <path d="M 1360 880 V 710 L 1310 660 H 1120" />
       <circle cx="1120" cy="660" r="4" fill="#f6eddd" />
+      <path d="M 520 50 Q 720 12 920 50" stroke-dasharray="4 6" opacity="0.65" />
     </g>
   </svg>
 
   <div class="app-shell">
     <!-- Left Collapsible Sidebar (converts to bottom tab bar <= 768px) -->
-    <aside class="sidebar" aria-label="Navegación de mesa técnica">
+    <aside class="sidebar" aria-label="Navegación cultural">
       <div class="sidebar-top">
         <div class="sidebar-collapse-row">
-          <span class="sidebar-tag">WB · REV 2.0</span>
+          <span class="sidebar-tag">HUÁNUCO · 1621</span>
           <button
             id="sidebarCollapseBtn"
             class="collapse-btn"
@@ -52,44 +53,48 @@
 
         <nav class="sidebar-nav" id="sidebarNav">
           <a class="nav-item active" href="#inicio" data-section="inicio">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
-            <span class="nav-label">Inicio / Mesa</span>
+            <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>
+            <span class="nav-label">Inicio / Saludo</span>
           </a>
-          <a class="nav-item" href="#hardware" data-section="hardware">
-            <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"></rect><path d="M9 1v5M15 1v5M9 18v5M15 18v5M1 9h5M1 15h5M18 9h5M18 15h5"></path></svg>
-            <span class="nav-label">Hardware</span>
+          <a class="nav-item" href="#historia" data-section="historia">
+            <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            <span class="nav-label">Su Historia</span>
           </a>
-          <a class="nav-item" href="#firmware" data-section="firmware">
-            <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-            <span class="nav-label">Firmware</span>
+          <a class="nav-item" href="#misterio" data-section="misterio">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path><path d="M11 8a2 2 0 0 1 2 2c0 1.5-2 1.8-2 3"></path><circle cx="11" cy="15.5" r="0.5" fill="currentColor"></circle></svg>
+            <span class="nav-label">El Misterio</span>
           </a>
-          <a class="nav-item" href="#simulacion" data-section="simulacion">
-            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M7 13l3-3 3 2 4-4"></path><path d="M8 21h8"></path></svg>
-            <span class="nav-label">Simulación</span>
+          <a class="nav-item" href="#epistola" data-section="epistola">
+            <svg viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" y1="8" x2="2" y2="22"></line><line x1="17.5" y1="15" x2="9" y2="15"></line></svg>
+            <span class="nav-label">Epístola a Belardo</span>
           </a>
-          <a class="nav-item" href="#resultados" data-section="resultados">
-            <svg viewBox="0 0 24 24"><path d="M3 3v18h18"></path><rect x="7" y="10" width="3" height="7"></rect><rect x="12" y="6" width="3" height="11"></rect><rect x="17" y="12" width="3" height="5"></rect></svg>
-            <span class="nav-label">Resultados</span>
+          <a class="nav-item" href="#voces" data-section="voces">
+            <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+            <span class="nav-label">Voces y Música</span>
           </a>
-          <a class="nav-item" href="#equipo" data-section="equipo">
-            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-            <span class="nav-label">Equipo</span>
+          <a class="nav-item" href="#cultura" data-section="cultura">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><circle cx="12" cy="11" r="2.5"></circle></svg>
+            <span class="nav-label">Amarilis y Huánuco</span>
+          </a>
+          <a class="nav-item" href="#homenaje" data-section="homenaje">
+            <svg viewBox="0 0 24 24"><path d="M12 2l2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z"></path></svg>
+            <span class="nav-label">Homenaje</span>
           </a>
         </nav>
       </div>
 
       <div class="sidebar-bottom">
-        <button id="toggleSignalFlow" class="sidebar-toggle" type="button" aria-pressed="true" title="Animar flujo de señal">
-          <span class="toggle-label">Flujo Señal</span>
+        <button id="toggleMotion" class="sidebar-toggle" type="button" aria-pressed="true" title="Activar o pausar animaciones">
+          <span class="toggle-label">Animaciones</span>
           <span class="toggle-dot"></span>
         </button>
-        <button id="togglePcbTraces" class="sidebar-toggle" type="button" aria-pressed="true" title="Mostrar trazas PCB">
-          <span class="toggle-label">Trazas PCB</span>
+        <button id="toggleFiligree" class="sidebar-toggle" type="button" aria-pressed="true" title="Mostrar trazos de pergamino">
+          <span class="toggle-label">Trazos Papel</span>
           <span class="toggle-dot"></span>
         </button>
         <div class="sidebar-meta">
-          UDH · IV Ciclo 2026<br />
-          Arduino Nano + ESP32-C3
+          HUÁNUCO · 1594–1622<br />
+          CULTURA VIVA
         </div>
       </div>
     </aside>
@@ -99,826 +104,738 @@
       <!-- Sticky Top Header Bar -->
       <header class="top-header">
         <a class="brand-lockup" href="#inicio">
-          <!-- Custom Dual-MCU Infinity Geometric Mark -->
-          <svg class="brand-mark" viewBox="0 0 56 32" fill="none" aria-hidden="true">
-            <rect x="2" y="4" width="22" height="24" rx="4" fill="#18213d" stroke="#1aa3a1" stroke-width="1.8" />
-            <rect x="32" y="4" width="22" height="24" rx="4" fill="#24304a" stroke="#f0a53a" stroke-width="1.8" />
-            <path d="M13 16c0-4 5-6 9-2l6 4 6-4c4-4 9-2 9 2s-5 6-9 2l-6-4-6 4c-4 4-9 2-9-2z" stroke="#f6eddd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Open Book + Quill + Amaranth Blossom Emblem -->
+          <svg class="brand-mark" viewBox="0 0 56 34" fill="none" aria-hidden="true">
+            <rect x="2" y="4" width="52" height="26" rx="5" fill="#18213d" stroke="#1aa3a1" stroke-width="1.6" />
+            <path d="M10 23 Q19 19 28 24 Q37 19 46 23 L46 11 Q37 8 28 13 Q19 8 10 11 Z" fill="#f9f2e5" stroke="#f0a53a" stroke-width="1.3" />
+            <line x1="28" y1="13" x2="28" y2="24" stroke="#18213d" stroke-width="1.3" />
+            <circle cx="43" cy="9" r="4" fill="#e5533d" stroke="#f9f2e5" stroke-width="1" />
           </svg>
           <div class="brand-text">
             <span class="brand-title">VOCES DE AMARILIS</span>
-            <span class="brand-sub">EXPLORA · SIMULA · CONSTRUYE</span>
+            <span class="brand-sub">HISTORIA · POESÍA · CULTURA</span>
           </div>
         </a>
 
         <div class="header-status">
-          <div class="status-pill" title="Todas las 6 reglas de seguridad eléctrica SPICE validadas">
-            <span class="pulse-dot"></span>
-            <span>6/6 SPICE PASS</span>
-          </div>
-          <div class="clock-pill" id="liveClock">2026-11-18 · 00:00:00</div>
+          <button class="status-pill status-audio-pill" id="headerAudioPill" type="button" title="Reproducir o pausar la voz de Amarilis">
+            <span class="pulse-dot" id="headerAudioDot"></span>
+            <span id="headerAudioLabel">ESCUCHAR A AMARILIS</span>
+          </button>
+          <div class="clock-pill">PARQUE DE LA SALUD · HUÁNUCO</div>
         </div>
       </header>
 
-      <main class="content-container">
+      <main class="content-container" id="mainStoryColumn">
         <!-- ================================================================
-             SECTION 1: HERO 3D WORKBENCH (FULLSCREEN-STYLE) + DETAILS (#inicio)
+             SECTION 1: HERO SALUDO DE AMARILIS EN EL PARQUE (#inicio)
              ================================================================ -->
         <section id="inicio" class="wb-section">
-          <!-- Nearly Full-Viewport Interactive 3D WebGL Stage + Floating Inspector -->
-          <div class="workbench-hero-stage" id="workbenchHeroStage">
-            <article class="paper-card schematic-card">
-              <span class="pcb-pad tl"></span><span class="pcb-pad tr"></span>
-              <span class="pcb-pad bl"></span><span class="pcb-pad br"></span>
+          <div class="hero-stage-grid">
+            <article class="paper-card stage-card">
+              <span class="corner-ornament tl"></span><span class="corner-ornament tr"></span>
+              <span class="corner-ornament bl"></span><span class="corner-ornament br"></span>
 
-              <div class="toolbar-row workbench-toolbar">
-                <span class="toolbar-title">Workbench 3D Interactivo (5 Zonas · 15 Módulos) — Arrastra · Clic en KCD1 / TTP223 / Pot</span>
+              <div class="toolbar-row stage-toolbar">
+                <span class="toolbar-title">Escenario Cultural Interactivo — Haz clic en los puntos o conversa con Amarilis</span>
                 <div class="legend-strip">
-                  <span class="legend-item"><span class="legend-swatch" style="background:#d93829;"></span>+12V_SW</span>
-                  <span class="legend-item"><span class="legend-swatch" style="background:#f08a24;"></span>+5.00V</span>
-                  <span class="legend-item"><span class="legend-swatch" style="background:#2563eb;"></span>UART/DFP</span>
-                  <span class="legend-item"><span class="legend-swatch" style="background:#0d9488;"></span>SPI 20M</span>
-                  <span class="legend-item"><span class="legend-swatch" style="background:#7c3aed;"></span>I2C/3V3</span>
-                  <span class="legend-item"><span class="legend-swatch" style="background:#06b6d4;"></span>Audio BTL</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background:#e5533d;"></span>Poetisa</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background:#f0a53a;"></span>Libro Iluminado</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background:#1aa3a1;"></span>Patrimonio</span>
                 </div>
               </div>
 
-              <div class="stage-3d-wrap" id="stage3dWrap">
-                <canvas id="workbench3d" aria-label="Modelo 3D interactivo del circuito Voces de Amarilis en 5 zonas"></canvas>
+              <div class="stage-hero-wrap" id="heroStageWrap">
+                <!-- Animated Hero Amarilis SVG mounts here -->
+                <div id="heroCharacterMount" class="hero-character-mount"></div>
 
-                <!-- 3D Projected SVG Dashed Leader Lines & Pulsing Hotspots -->
-                <svg id="calloutSvg" class="callout-svg" aria-hidden="true"></svg>
+                <!-- Projected Dashed Leader Lines SVG -->
+                <svg id="heroCalloutSvg" class="callout-svg" aria-hidden="true"></svg>
 
-                <!-- Floating Callout Cards Layer -->
-                <div id="calloutCardsLayer" class="callout-cards-layer"></div>
+                <!-- Floating Hotspot Badges Layer -->
+                <div id="heroHotspotsLayer" class="callout-cards-layer"></div>
 
-                <!-- Top Zone Chips, KCD1 Power Indicator & Inspector Toggle -->
+                <!-- Top Topic Chips -->
                 <div class="stage-top-hud">
-                  <div class="zone-chips" id="zoneChips" role="toolbar" aria-label="Zonas del circuito">
-                    <button class="zone-chip active" type="button" data-zone="all">Todo</button>
-                    <button class="zone-chip" type="button" data-zone="z1">Z1 Potencia</button>
-                    <button class="zone-chip" type="button" data-zone="z2">Z2 Audio</button>
-                    <button class="zone-chip" type="button" data-zone="z3">Z3 Nano</button>
-                    <button class="zone-chip" type="button" data-zone="z4">Z4 ESP32</button>
-                    <button class="zone-chip" type="button" data-zone="z5">Z5 OLED/Táctil</button>
+                  <div class="zone-chips" id="heroTopicChips" role="toolbar" aria-label="Puntos del escenario">
+                    <button class="zone-chip active" type="button" data-hotspot="amarilis">Amarilis</button>
+                    <button class="zone-chip" type="button" data-hotspot="libro">El Libro Iluminado</button>
+                    <button class="zone-chip" type="button" data-hotspot="carta">Carta a Madrid</button>
+                    <button class="zone-chip" type="button" data-hotspot="parque">Parque de la Salud</button>
+                    <button class="zone-chip" type="button" data-hotspot="flor">Flor de Amarilis</button>
                   </div>
-                  <div class="stage-hud-right">
-                    <button class="power-pill-3d on" id="btnPower3d" type="button" title="Alternar Interruptor Maestro KCD1 (12V)">
-                      <span class="power-led-dot"></span>
-                      <span id="powerPillText">KCD1: ON · 12V</span>
-                    </button>
-                    <button class="inspector-toggle-btn" id="btnToggleInspector" type="button" aria-expanded="true" title="Mostrar u ocultar panel inspector">
-                      <span>Inspector</span>
-                      <span id="inspectorToggleGlyph">▸</span>
-                    </button>
+                  <button class="inspector-toggle-btn" id="btnToggleStoryCard" type="button" aria-expanded="true">
+                    <span>Crónica</span>
+                    <span id="storyToggleGlyph">▸</span>
+                  </button>
+                </div>
+
+                <!-- Greeting Speech Bubble -->
+                <div class="hero-speech-bubble" id="heroSpeechBubble">
+                  <div class="speech-kicker">AMARILIS TE SALUDA</div>
+                  <p class="speech-text" id="heroSpeechText">
+                    «¡Hola! ¿Quién anda por ahí? Acércate un poquito más... Bienvenido al Parque de la Salud, aquí en nuestra querida tierra de Amarilis.»
+                  </p>
+                  <div class="speech-actions">
+                    <button class="btn-primary btn-sm" id="btnPlayGreeting" type="button">▶ Escuchar saludo</button>
+                    <a class="btn-outline btn-sm" href="#historia">Leer su historia ↓</a>
                   </div>
                 </div>
 
-                <!-- Floating 2D Schematic Overlay (toggled by viewbar button) -->
-                <div class="schematic-overlay-card" id="schematicOverlayCard" hidden>
-                  <div class="sch-ov-head">
-                    <span>Mapa Conexión Real (Fritzing)</span>
-                    <div style="display:flex;gap:4px;">
-                      <button class="sch-ov-btn" id="btnSchOvExpand" type="button" title="Ampliar en Lightbox">⤢</button>
-                      <button class="sch-ov-btn" id="btnSchOvClose" type="button" title="Ocultar superposición">✕</button>
-                    </div>
-                  </div>
-                  <img src="assets/2_mapa_conexion_real_fritzing.png" alt="Mapa de conexión física real Fritzing 5 zonas" />
-                  <div class="sch-ov-foot">5 Zonas · R1=1kΩ · Div 1k+2k · 100µF · 2×1µF AC</div>
-                </div>
-
-                <!-- Bottom-Left 2D Minimap -->
-                <div class="minimap-box" id="minimapBox" title="Minimapa de las 5 zonas — Clic para enfocar">
-                  <svg id="minimapSvg" viewBox="0 0 130 84" aria-label="Minimapa de zonas del circuito">
-                    <rect x="2" y="2" width="126" height="80" rx="5" fill="#eef4ef" stroke="#c3d3cb" stroke-width="1" />
-                    <g class="mm-zone" data-mmzone="z1">
-                      <rect x="6" y="6" width="33" height="33" rx="3" fill="#fde9d9" stroke="#d97706" stroke-width="1" />
-                      <text x="22.5" y="25" text-anchor="middle" font-family="JetBrains Mono" font-size="7" font-weight="700" fill="#9a3412">Z1</text>
-                    </g>
-                    <g class="mm-zone" data-mmzone="z2">
-                      <rect x="6" y="43" width="33" height="35" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1" />
-                      <text x="22.5" y="63" text-anchor="middle" font-family="JetBrains Mono" font-size="7" font-weight="700" fill="#075985">Z2</text>
-                    </g>
-                    <g class="mm-zone" data-mmzone="z3">
-                      <rect x="43" y="6" width="27" height="72" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1" />
-                      <text x="56.5" y="44" text-anchor="middle" font-family="JetBrains Mono" font-size="7" font-weight="700" fill="#1e40af">Z3</text>
-                    </g>
-                    <g class="mm-zone" data-mmzone="z4">
-                      <rect x="74" y="6" width="27" height="72" rx="3" fill="#ede9fe" stroke="#7c3aed" stroke-width="1" />
-                      <text x="87.5" y="44" text-anchor="middle" font-family="JetBrains Mono" font-size="7" font-weight="700" fill="#5b21b6">Z4</text>
-                    </g>
-                    <g class="mm-zone" data-mmzone="z5">
-                      <rect x="105" y="6" width="19" height="72" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1" />
-                      <text x="114.5" y="44" text-anchor="middle" font-family="JetBrains Mono" font-size="7" font-weight="700" fill="#115e59">Z5</text>
-                    </g>
-                    <!-- Live Camera Target & Heading -->
-                    <g id="minimapReticle" transform="translate(65, 42)">
-                      <circle cx="0" cy="0" r="8" fill="rgba(26,163,161,0.18)" stroke="#1aa3a1" stroke-width="1.2" />
-                      <polygon points="0,-6 3.5,2 0,0 -3.5,2" fill="#e5533d" />
-                      <circle cx="0" cy="0" r="2.2" fill="#18213d" />
-                    </g>
-                  </svg>
-                </div>
-
-                <!-- Bottom-Center Floating Viewbar -->
-                <div class="viewbar-3d" id="viewbar3d" role="toolbar" aria-label="Controles de cámara y vista 3D">
-                  <button class="vb-btn" id="btnCamRotL" type="button" title="Rotar izquierda (↺)">↺</button>
-                  <button class="vb-btn" id="btnCamRotR" type="button" title="Rotar derecha (↻)">↻</button>
+                <!-- Bottom Stage Bar -->
+                <div class="viewbar-cultural" role="toolbar" aria-label="Controles del escenario">
+                  <button class="vb-btn active" id="btnToggleHotspots" type="button" aria-pressed="true" title="Mostrar u ocultar puntos de interés">✦</button>
+                  <button class="vb-btn active" id="btnTogglePetals" type="button" aria-pressed="true" title="Pétalos y luciérnagas del parque">❀</button>
                   <span class="vb-sep" aria-hidden="true"></span>
-                  <button class="vb-btn" id="btnCamZoomOut" type="button" title="Alejar zoom (−)">−</button>
-                  <button class="vb-btn" id="btnCamZoomIn" type="button" title="Acercar zoom (+)">+</button>
-                  <span class="vb-sep" aria-hidden="true"></span>
-                  <button class="vb-btn" id="btnCamReset" type="button" title="Restablecer vista general (⌖)">⌖</button>
-                  <button class="vb-btn active" id="btnToggleFlow3d" type="button" aria-pressed="true" title="Flujo de corriente 3D (⚡)">⚡</button>
-                  <button class="vb-btn active" id="btnToggleLabels3d" type="button" aria-pressed="true" title="Etiquetas flotantes (🏷)">🏷</button>
-                  <button class="vb-btn" id="btnToggleSchematic3d" type="button" aria-pressed="false" title="Superposición esquemático 2D (⊞)">⊞</button>
-                  <span class="vb-sep" aria-hidden="true"></span>
-                  <button class="vb-btn" id="btnFullscreen3d" type="button" aria-pressed="false" title="Pantalla completa 3D (⛶)">⛶</button>
-                </div>
-
-                <!-- Clean WebGL Fallback (only shown if WebGL fails) -->
-                <div class="stage-fallback" id="stageFallback" hidden>
-                  <div class="fallback-notice">
-                    <strong>Modo Esquemático 2D (WebGL no disponible en este navegador)</strong>
-                    <span>Mostrando diagrama físico completo de 5 zonas y 15 módulos.</span>
-                  </div>
-                  <img src="assets/2_mapa_conexion_real_fritzing.png" alt="Mapa de conexión física real Fritzing" />
+                  <button class="vb-btn" id="btnQuickAudio1" type="button" title="Escuchar Pista I: El Misterio">I</button>
+                  <button class="vb-btn" id="btnQuickAudio2" type="button" title="Escuchar Pista II: La Carta">II</button>
+                  <button class="vb-btn" id="btnQuickAudio3" type="button" title="Escuchar Pista III: Leamos Juntos">III</button>
+                  <button class="vb-btn" id="btnQuickAudio4" type="button" title="Escuchar Pista IV: Canto a Amarilis">IV</button>
                 </div>
               </div>
             </article>
 
-            <!-- Right-Side Floating Synchronized Info Card -->
-            <aside class="paper-card info-card floating-inspector" id="floatingInspector" aria-live="polite">
-              <span class="pcb-pad tl"></span><span class="pcb-pad tr"></span>
-              <span class="pcb-pad bl"></span><span class="pcb-pad br"></span>
+            <!-- Right-Side Floating Cultural Chronicle Card -->
+            <aside class="paper-card info-card floating-story-card" id="floatingStoryCard" aria-live="polite">
+              <span class="corner-ornament tl"></span><span class="corner-ornament tr"></span>
+              <span class="corner-ornament bl"></span><span class="corner-ornament br"></span>
 
               <div>
                 <div class="info-card-head">
-                  <img id="infoThumb" class="info-thumb" src="assets/componentes/arduino_nano.webp" alt="Arduino Nano V3" />
+                  <div class="info-emblem" id="storyEmblem">✒</div>
                   <div class="info-head-meta">
-                    <div id="infoKicker" class="info-node-kicker">MCU MAESTRO · 5.0V</div>
-                    <h2 id="infoTitle" class="info-node-title">Arduino Nano V3</h2>
+                    <div id="storyKicker" class="info-node-kicker">POETISA HUANUQUEÑA · SIGLO XVII</div>
+                    <h2 id="storyTitle" class="info-node-title">Amarilis</h2>
                   </div>
                   <div class="info-head-actions">
-                    <span id="infoStatus" class="badge badge-safe">PASS</span>
-                    <button id="btnCloseInspector" class="inspector-close-btn" type="button" title="Ocultar inspector para ampliar vista 3D">✕</button>
+                    <span id="storyBadge" class="badge badge-teal">VOZ VIVA</span>
+                    <button id="btnCloseStoryCard" class="inspector-close-btn" type="button" title="Ocultar crónica">✕</button>
                   </div>
                 </div>
 
-                <div class="tab-bar" role="tablist" style="margin-top: 10px;">
-                  <button class="tab-btn active" type="button" data-infotab="resumen">RESUMEN</button>
-                  <button class="tab-btn" type="button" data-infotab="pines">PINES</button>
-                  <button class="tab-btn" type="button" data-infotab="electrico">ELÉCTRICO</button>
-                  <button class="tab-btn" type="button" data-infotab="specs">ESPECIF.</button>
+                <div class="tab-bar" role="tablist" style="margin-top: 12px;">
+                  <button class="tab-btn active" type="button" data-storytab="relato">RELATO</button>
+                  <button class="tab-btn" type="button" data-storytab="verso">VERSO</button>
+                  <button class="tab-btn" type="button" data-storytab="dato">DATO</button>
+                  <button class="tab-btn" type="button" data-storytab="escuchar">ESCUCHAR</button>
                 </div>
 
-                <div id="infoBody" class="info-body" style="margin-top: 10px;"></div>
+                <div id="storyBody" class="info-body" style="margin-top: 12px;"></div>
               </div>
 
               <div class="info-nav-footer">
-                <button id="prevNodeBtn" class="btn-outline" type="button">← Anterior</button>
-                <span id="nodeCounter" class="mono" style="font-size:0.75rem;color:var(--muted);">3 / 9</span>
-                <button id="nextNodeBtn" class="btn-outline" type="button">Siguiente →</button>
+                <button id="prevHotspotBtn" class="btn-outline" type="button">← Anterior</button>
+                <span id="hotspotCounter" class="mono" style="font-size:0.75rem;color:var(--muted);">1 / 5</span>
+                <button id="nextHotspotBtn" class="btn-outline" type="button">Siguiente →</button>
               </div>
             </aside>
           </div>
 
-          <!-- Executive Summary & KPIs below 3D Hero -->
-          <div class="hero-intro-block">
-            <span class="eyebrow">Arquitectura Maestro-Esclavo Heterogénea (AVR 5V + RISC-V 3.3V)</span>
-            <h1 class="hero-title">Mesa Interactiva: Caja Cultural "Voces de Amarilis"</h1>
+          <!-- Editorial Intro & 4 Cultural Milestones -->
+          <div class="hero-intro-block" data-companion-section="inicio" data-story-mood="hello" data-companion-note="¡Bienvenido! Si bajas conmigo por esta página, te iré leyendo cada capítulo de mi historia.">
+            <span class="eyebrow">Patrimonio Literario y Cultural de Huánuco · Siglo de Oro</span>
+            <h1 class="hero-title">Amarilis: La Voz Poética que Cruzó el Océano desde Huánuco</h1>
             <p class="lead-copy">
-              Sistema embebido multimedia desacoplado en dos microcontroladores: el <strong>Arduino Nano V3</strong>
-              (ATmega328P @ 5 V) gobierna los 4 sensores capacitivos <strong>TTP223</strong>, el audio MP3 por
-              <strong>DFPlayer Mini</strong> y la sincronización por hardware <code>BUSY → D12</code>, mientras el
-              <strong>ESP32-C3 SuperMini</strong> (RISC-V @ 160 MHz) decodifica video <code>128×64</code> desde
-              <strong>MicroSD SPI (20 MHz)</strong> hacia la pantalla <strong>OLED SSD1306 I2C (800 kHz)</strong>.
+              En 1621, los versos de una misteriosa dama nacida en la noble ciudad de <strong>León de Huánuco</strong>
+              asombraron a Madrid al ser publicados por el célebre <strong>Félix Lope de Vega</strong>. Hoy, bajo la sombra de los árboles
+              del <strong>Parque de la Salud Nérida Mori de Fernández</strong> en Paucarbamba, Amarilis abre nuevamente su libro iluminado
+              para contarte quién fue, por qué ocultó su nombre y cómo su distrito mantiene viva su poesía.
             </p>
           </div>
 
-          <!-- 4 KPI Pills -->
           <div class="kpi-grid">
             <div class="kpi-pill">
-              <span class="kpi-label">Pipeline Video 128×64</span>
-              <span class="kpi-value">77.3 FPS máx / 30 FPS estables</span>
-              <span class="kpi-sub">12.94 ms/cuadro · 38.8% ocupación bus</span>
+              <span class="kpi-label">Cuna Histórica</span>
+              <span class="kpi-value">1594–1595 · León de Huánuco</span>
+              <span class="kpi-sub">María de Rojas y Garay</span>
             </div>
             <div class="kpi-pill">
-              <span class="kpi-label">Sincronía Audio-Video</span>
-              <span class="kpi-value">1.05 ms Sync BUSY</span>
-              <span class="kpi-sub">Flanco D12 + UART 115200 bps (D6→GPIO20)</span>
+              <span class="kpi-label">Obra Inmortal</span>
+              <span class="kpi-value">Epístola a Belardo</span>
+              <span class="kpi-sub">335 versos en silva · Madrid, 1621</span>
             </div>
             <div class="kpi-pill">
-              <span class="kpi-label">Etapa Potencia PAM8610 BTL</span>
-              <span class="kpi-value">1.392 A @ 8Ω PASS</span>
-              <span class="kpi-sub">6.244 W/ch · margen seguro &lt; 2.00 A</span>
+              <span class="kpi-label">Escenario Vivo</span>
+              <span class="kpi-value">Parque de la Salud</span>
+              <span class="kpi-sub">Paucarbamba · Distrito de Amarilis</span>
             </div>
             <div class="kpi-pill">
-              <span class="kpi-label">Presupuesto Auditado</span>
-              <span class="kpi-value">S/ 235.50 BOM 23 ítems</span>
-              <span class="kpi-sub">Base S/ 192.50 + Video S/ 43.00</span>
+              <span class="kpi-label">Legado Cultural</span>
+              <span class="kpi-value">Cuatro Voces y Canto</span>
+              <span class="kpi-sub">Relato, verso y música tradicional</span>
             </div>
           </div>
 
-          <!-- Horizontal Hardware Component Strip (All 22 Real Photos) -->
-          <div class="paper-card component-strip-card">
-            <div class="toolbar-row" style="margin-bottom: 6px;">
-              <span class="toolbar-title">Inventario Fotográfico Real de Componentes (22 referencias físicas)</span>
-              <span class="mono" style="font-size:0.72rem;color:var(--muted);" id="stripHint">Clic en cualquier componente para inspeccionar su nodo</span>
+          <!-- Horizontal Cultural Chapters Strip (inspired by reference bottom strip) -->
+          <div class="paper-card chapter-strip-card">
+            <div class="toolbar-row" style="margin-bottom: 8px;">
+              <span class="toolbar-title">Recorrido Cultural Guiado — Elige un capítulo para explorar</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--muted);">Al desplazarte, Amarilis te acompañará leyendo contigo</span>
             </div>
-            <div class="component-strip" id="componentStrip"></div>
+            <div class="chapter-strip" id="chapterStrip">
+              <a class="chapter-mini-card" href="#historia">
+                <span class="chapter-mini-num">CAPÍTULO I</span>
+                <strong>La Niña de los Libros</strong>
+                <span>Huánuco, 1594–1595</span>
+              </a>
+              <a class="chapter-mini-card" href="#misterio">
+                <span class="chapter-mini-num">CAPÍTULO II</span>
+                <strong>El Secreto del Seudónimo</strong>
+                <span>Pistas entre sus versos</span>
+              </a>
+              <a class="chapter-mini-card" href="#epistola">
+                <span class="chapter-mini-num">CAPÍTULO III</span>
+                <strong>El Libro Iluminado</strong>
+                <span>Epístola a Belardo</span>
+              </a>
+              <a class="chapter-mini-card" href="#voces">
+                <span class="chapter-mini-num">CAPÍTULO IV</span>
+                <strong>Escucha su Voz</strong>
+                <span>4 grabaciones culturales</span>
+              </a>
+              <a class="chapter-mini-card" href="#cultura">
+                <span class="chapter-mini-num">CAPÍTULO V</span>
+                <strong>Tierra de Amarilis</strong>
+                <span>Paisaje, salud y carnaval</span>
+              </a>
+              <a class="chapter-mini-card" href="#homenaje">
+                <span class="chapter-mini-num">CAPÍTULO VI</span>
+                <strong>Guarda un Verso</strong>
+                <span>Postal poética y créditos</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 2: LA HISTORIA DE AMARILIS (#historia)
+             ================================================================ -->
+        <section id="historia" class="wb-section" data-companion-section="historia">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Biografía y Memoria Histórica (1594–1622)</span>
+              <h2 class="section-title">La Historia de María de Rojas y Garay, Nuestra Amarilis</h2>
+            </div>
+            <span class="badge badge-teal">6 Capítulos de Vida</span>
           </div>
 
-          <!-- Live Interactive Amarilis Box Simulator -->
-          <article class="paper-card amarilis-sim-card">
-            <span class="pcb-pad tl"></span><span class="pcb-pad tr"></span>
-            <span class="pcb-pad bl"></span><span class="pcb-pad br"></span>
+          <div class="timeline-grid">
+            <article class="paper-card story-chapter-card" data-story-mood="warm" data-companion-note="Nací en la noble ciudad de León de Huánuco entre 1594 y 1595, rodeada de este valle luminoso." data-gaze="-1.0">
+              <span class="corner-ornament tl"></span><span class="corner-ornament br"></span>
+              <div class="chapter-head">
+                <span class="chapter-date">1594 – 1595</span>
+                <span class="badge badge-navy">Huánuco</span>
+              </div>
+              <h3>Cuna en la Noble Ciudad de León de Huánuco</h3>
+              <p>
+                Los principales estudios históricos coinciden en que detrás del célebre seudónimo de <strong>Amarilis</strong> vivió
+                <strong>María de Rojas y Garay</strong>, nacida en la ciudad de León de Huánuco a fines de 1594 o comienzos de 1595.
+                Pertenecía a una familia criolla acomodada descendiente de los primeros fundadores españoles del valle del Huallaga,
+                hecho que ella misma evoca con orgullo al recordar la «heroica fama» de sus mayores.
+              </p>
+              <button class="btn-outline btn-sm listen-passage-btn" type="button" data-track="1" data-seek="16">🔊 Escuchar este pasaje</button>
+            </article>
 
-            <div class="toolbar-row">
-              <div>
-                <span class="eyebrow">Simulador Funcional en Tiempo Real</span>
-                <h2 class="section-title">Caja Interactiva Amarilis: OLED 128×64 + 4× TTP223 + Monitor UART</h2>
+            <article class="paper-card story-chapter-card" data-story-mood="excited" data-companion-note="De niña mi juguete favorito no eran las muñecas... ¡eran los libros de la gran biblioteca de mi madre!" data-gaze="-0.5">
+              <span class="corner-ornament tl"></span><span class="corner-ornament br"></span>
+              <div class="chapter-head">
+                <span class="chapter-date">NIÑEZ</span>
+                <span class="badge badge-warn">Lectura</span>
               </div>
-              <div class="sim-state-readout">
-                <span class="badge badge-navy" id="simTrackBadge">PISTA 01 · VALS AMARILIS</span>
-                <span class="badge badge-safe" id="simStateBadge">PLAYING</span>
-                <span class="badge badge-teal" id="simVolBadge">VOL 20/30</span>
+              <h3>La Biblioteca de su Madre y el Amor por los Versos</h3>
+              <p>
+                A diferencia de muchas jóvenes de su tiempo, María creció en un hogar donde la palabra escrita era un tesoro cotidiano.
+                Su madre, una mujer culta para la época virreinal, poseía una notable biblioteca en la que la pequeña Amarilis pasaba
+                horas enteras sumergida. Allí descubrió a los poetas clásicos latinos y del Siglo de Oro español, forjando su propio oído
+                musical y poético.
+              </p>
+              <button class="btn-outline btn-sm listen-passage-btn" type="button" data-track="1" data-seek="31">🔊 Escuchar este pasaje</button>
+            </article>
+
+            <article class="paper-card story-chapter-card" data-story-mood="tender" data-companion-note="Al quedar huérfanas, mi hermana Luisa —mi amada Belisa— y yo fuimos acogidas en un convento en Lima." data-gaze="0.0">
+              <span class="corner-ornament tl"></span><span class="corner-ornament br"></span>
+              <div class="chapter-head">
+                <span class="chapter-date">JUVENTUD</span>
+                <span class="badge badge-teal">Lima</span>
               </div>
+              <h3>El Convento en Lima y su Hermana «Belisa»</h3>
+              <p>
+                Tras perder a sus padres siendo muy joven, María y su hermana menor <strong>Luisa</strong> —a quien en sus versos llamó
+                cariñosamente con el anagrama <em>Belisa</em>— fueron internadas en un convento de Lima para su tutela y educación.
+                Lejos de ser un encierro estéril, aquel espacio se convirtió en su verdadera universidad: maestras y preceptores le
+                enseñaron humanidades, retórica y poesía. En 1617 dejó el claustro para casarse.
+              </p>
+              <button class="btn-outline btn-sm listen-passage-btn" type="button" data-track="1" data-seek="45">🔊 Escuchar este pasaje</button>
+            </article>
+
+            <article class="paper-card story-chapter-card" data-story-mood="hello" data-companion-note="Desde estas tierras tan lejanas de España, le escribí en versos al escritor más famoso de mi tiempo." data-gaze="0.4">
+              <span class="corner-ornament tl"></span><span class="corner-ornament br"></span>
+              <div class="chapter-head">
+                <span class="chapter-date">1617 – 1620</span>
+                <span class="badge badge-safe">Travesía</span>
+              </div>
+              <h3>La Carta en Verso que Cruzó el Océano</h3>
+              <p>
+                Conmovida por la fuerza literaria de <strong>Félix Lope de Vega</strong> —a quien jamás había visto en persona—,
+                decidió escribirle desde el Perú una extensa epístola en silvas de 335 versos. En ella le confesaba una admiración
+                intelectual y espiritual pura («sin haberlo visto jamás»), le narraba la historia de su tierra huanuqueña y le pedía que
+                escribiera la vida de Santa Dorotea.
+              </p>
+              <button class="btn-outline btn-sm listen-passage-btn" type="button" data-track="1" data-seek="68">🔊 Escuchar este pasaje</button>
+            </article>
+
+            <article class="paper-card story-chapter-card" data-story-mood="excited" data-companion-note="¡Mi carta cruzó el océano! Lope de Vega la publicó en Madrid en 1621 dentro de su libro La Filomena." data-gaze="0.8">
+              <span class="corner-ornament tl"></span><span class="corner-ornament br"></span>
+              <div class="chapter-head">
+                <span class="chapter-date">MADRID · 1621</span>
+                <span class="badge badge-warn">Publicación</span>
+              </div>
+              <h3>Publicada en <em>La Filomena</em> por Lope de Vega</h3>
+              <p>
+                El «Fénix de los Ingenios» quedó fascinado por la belleza, erudición y elegancia de aquellos versos llegados de América.
+                En 1621 imprimió íntegra la <em>Epístola de Amarilis a Belardo</em> dentro de su volumen <em>La Filomena</em> en Madrid,
+                acompañada de su propia respuesta en verso titulada <em>«Belardo a Amarilis»</em>, inmortalizando para siempre a la
+                poetisa peruana en la literatura universal.
+              </p>
+              <button class="btn-outline btn-sm listen-passage-btn" type="button" data-track="1" data-seek="81">🔊 Escuchar este pasaje</button>
+            </article>
+
+            <article class="paper-card story-chapter-card" data-story-mood="serene" data-companion-note="Partí de este mundo muy joven, hacia 1622, pero mi voz logró vencer al tiempo." data-gaze="1.1">
+              <span class="corner-ornament tl"></span><span class="corner-ornament br"></span>
+              <div class="chapter-head">
+                <span class="chapter-date">c. 1622</span>
+                <span class="badge badge-navy">Legado</span>
+              </div>
+              <h3>Una Voz que Logró Vencer al Tiempo</h3>
+              <p>
+                María de Rojas y Garay falleció muy joven en su querida Huánuco alrededor de 1622, poco antes de que los ejemplares
+                impresos de <em>La Filomena</em> llegaran al Perú. Aunque no alcanzó a ver su nombre resonar en las cortes literarias,
+                su obra se convirtió en la primera joya lírica femenina del Perú virreinal y dio nombre al distrito huanuqueño que hoy
+                la honra.
+              </p>
+              <button class="btn-outline btn-sm listen-passage-btn" type="button" data-track="1" data-seek="91">🔊 Escuchar este pasaje</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 3: EL MISTERIO DEL SEUDÓNIMO + PISTAS (#misterio)
+             ================================================================ -->
+        <section id="misterio" class="wb-section" data-companion-section="misterio" data-story-mood="mystery" data-companion-note="Durante siglos nadie supo quién era yo en realidad... ¿Me ayudas a descubrir las pistas en mis versos?">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Un Enigma Literario de Más de Tres Siglos</span>
+              <h2 class="section-title">¿Quién Fue Amarilis? El Secreto Detrás del Seudónimo</h2>
+            </div>
+            <span class="badge badge-warn">Enigma Histórico</span>
+          </div>
+
+          <div class="mystery-layout">
+            <!-- 4 Historical Theories Selector -->
+            <article class="paper-card mystery-theories-card">
+              <span class="corner-ornament tl"></span><span class="corner-ornament br"></span>
+              <div class="toolbar-row" style="margin-bottom: 12px;">
+                <span class="toolbar-title">Cuatro Hipótesis Históricas — Haz clic para explorar</span>
+                <span class="badge badge-teal">Investigación Literaria</span>
+              </div>
+
+              <div class="theory-buttons" id="theoryButtons">
+                <button class="theory-btn active" type="button" data-theory="rojas">
+                  <span class="theory-tag">CONSENSO MODERNO</span>
+                  <strong>María de Rojas y Garay</strong>
+                </button>
+                <button class="theory-btn" type="button" data-theory="alvarado">
+                  <span class="theory-tag">HIPÓTESIS CLÁSICA</span>
+                  <strong>María de Alvarado</strong>
+                </button>
+                <button class="theory-btn" type="button" data-theory="tello">
+                  <span class="theory-tag">TRADICIÓN REGIONAL</span>
+                  <strong>María Tello de Lara</strong>
+                </button>
+                <button class="theory-btn" type="button" data-theory="lope">
+                  <span class="theory-tag">MITO LITERARIO</span>
+                  <strong>¿Fue Lope de Vega?</strong>
+                </button>
+              </div>
+
+              <div class="theory-detail-box" id="theoryDetailBox"></div>
+            </article>
+
+            <!-- Interactive Clue-Hunt Game in the Verses -->
+            <article class="paper-card clue-game-card">
+              <span class="corner-ornament tl"></span><span class="corner-ornament tr"></span>
+              <span class="corner-ornament bl"></span><span class="corner-ornament br"></span>
+
+              <div class="toolbar-row" style="margin-bottom: 10px;">
+                <div>
+                  <span class="eyebrow">Juego Literario Interactivo</span>
+                  <h3 class="clue-title">Encuentra las 5 Pistas Escondidas en sus Versos</h3>
+                </div>
+                <span class="badge badge-navy" id="clueCounterBadge">0 / 5 pistas</span>
+              </div>
+
+              <p class="clue-instructions">
+                Haz clic sobre las palabras resaltadas en los fragmentos de la <em>Epístola a Belardo</em> para revelar cómo Amarilis cifró su identidad:
+              </p>
+
+              <blockquote class="clue-poem-box">
+                <p>
+                  «En tu patria, <button class="clue-word" type="button" data-clue="belardo">Belardo</button>, más dichosa,<br />
+                  que en esta tierra donde el sol se esconde...<br />
+                  De <button class="clue-word" type="button" data-clue="leon">León</button> el nombre ilustre y la grandeza<br />
+                  guardan <button class="clue-word" type="button" data-clue="hermanas">dos hermanas</button> en su seno;<br />
+                  y mi querida <button class="clue-word" type="button" data-clue="belisa">Belisa</button>, flor temprana,<br />
+                  acompaña el cantar de <button class="clue-word" type="button" data-clue="amarilis">Amarilis</button> indiana.»
+                </p>
+              </blockquote>
+
+              <div class="clue-reveal-panel" id="clueRevealPanel">
+                <strong>Selecciona cualquier palabra iluminada</strong> para descubrir el secreto histórico que esconde.
+              </div>
+
+              <div class="wax-seal-banner" id="waxSealBanner" hidden>
+                <span class="wax-seal-icon">❦</span>
+                <div>
+                  <strong>¡Descifrador de Amarilis!</strong>
+                  <span>Has descubierto todas las claves biográficas que la poetisa dejó entre sus versos.</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 4: EL LIBRO ILUMINADO — EPÍSTOLA A BELARDO (#epistola)
+             ================================================================ -->
+        <section id="epistola" class="wb-section" data-companion-section="epistola" data-story-mood="poetic" data-companion-note="Acércate a este libro luminoso... Pongamos nuestra vista en la primera página y leamos juntos.">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">El Libro Iluminado del Parque de la Salud</span>
+              <h2 class="section-title"><em>Epístola a Belardo</em> — Versos Originales y Lectura Guiada</h2>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button class="btn-primary" id="btnReadTogether" type="button">📖 Leer con la voz de Amarilis</button>
+              <button class="btn-outline" id="btnToggleModern" type="button" aria-pressed="false">Ver en palabras de hoy</button>
+            </div>
+          </div>
+
+          <!-- Open Antique Two-Page Illuminated Book -->
+          <article class="illuminated-book" id="illuminatedBook">
+            <div class="book-spine-shadow" aria-hidden="true"></div>
+
+            <!-- Left Page: Stanza Text -->
+            <div class="book-page book-page-left">
+              <div class="page-folio-head">
+                <span id="bookStanzaNum">ESTANCIA I</span>
+                <span class="mono" style="font-size:0.7rem;">MADRID · 1621</span>
+              </div>
+              <h3 class="page-stanza-title" id="bookStanzaTitle">Apertura: El Amor que Nace de la Palabra</h3>
+              <div class="page-verse-container" id="bookVerseContainer"></div>
+              <div class="page-ornament-foot">❦ ✦ ❦</div>
             </div>
 
-            <div class="sim-layout">
-              <!-- MDF Box Bezel + 128x64 Canvas + 4 TTP223 Touch Pads -->
-              <div class="mdf-bezel">
-                <div class="mdf-header">
-                  <span>CAJA MDF ≤ 3.0 mm · PANEL FRONTAL</span>
-                  <span>OLED SSD1306 · I2C 800 kHz · 0x3C</span>
-                </div>
-
-                <div class="oled-frame">
-                  <div class="oled-pcb-label">
-                    <span>VCC:3V3 · GND · SCL:G9 · SDA:G8</span>
-                    <span id="oledFpsTag">128×64 MONO · 30 FPS</span>
-                  </div>
-                  <canvas id="oledCanvas" width="128" height="64" aria-label="Pantalla OLED simulada 128 por 64"></canvas>
-                </div>
-
-                <div class="ttp-grid">
-                  <button class="ttp-pad" id="btnPadPlay" type="button">
-                    <span class="ttp-led"></span>
-                    <span class="ttp-pin">TTP223 #1 · D2</span>
-                    <span class="ttp-name">Play / Pause</span>
-                    <span class="ttp-hint">Clic: Pausa/Reanuda</span>
-                  </button>
-                  <button class="ttp-pad" id="btnPadNext" type="button">
-                    <span class="ttp-led"></span>
-                    <span class="ttp-pin">TTP223 #2 · D3</span>
-                    <span class="ttp-name">Siguiente</span>
-                    <span class="ttp-hint">Pista 01 → 04</span>
-                  </button>
-                  <button class="ttp-pad" id="btnPadPrev" type="button">
-                    <span class="ttp-led"></span>
-                    <span class="ttp-pin">TTP223 #3 · D4</span>
-                    <span class="ttp-name">Anterior</span>
-                    <span class="ttp-hint">Pista 04 → 01</span>
-                  </button>
-                  <button class="ttp-pad" id="btnPadMute" type="button">
-                    <span class="ttp-led"></span>
-                    <span class="ttp-pin">TTP223 #4 · D5</span>
-                    <span class="ttp-name">Mute / Unmute</span>
-                    <span class="ttp-hint">Corto: Mute · Largo: Vol+</span>
-                  </button>
-                </div>
-
-                <div class="sim-controls-row">
-                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <button class="btn-outline" id="btnSimStop" type="button">■ STOP (D2 Largo ≥800ms)</button>
-                    <button class="btn-outline" id="btnSimVolUp" type="button">🔊 Vol+ Cíclico (D5 Largo)</button>
-                  </div>
-                  <span class="mono" style="font-size:0.71rem;color:#3d2814;" id="simTimeReadout">t = 00:00 · SYNC:1000ms</span>
-                </div>
+            <!-- Right Page: Cultural Commentary & Live Recitation -->
+            <div class="book-page book-page-right">
+              <div class="page-folio-head">
+                <span id="bookModeTag">VERSO ORIGINAL EN SILVA</span>
+                <span class="mono" id="bookPageIndicator" style="font-size:0.7rem;">PÁG. 1 / 5</span>
               </div>
+              <h4 class="page-comment-title">Sentido e Historia de esta Estrofa</h4>
+              <p class="page-comment-body" id="bookCommentBody"></p>
+              <div class="page-note-callout" id="bookQuoteCallout"></div>
 
-              <!-- Collapsible Serial / UART Monitor -->
-              <div class="uart-monitor" id="uartMonitor">
-                <div class="uart-head">
-                  <span>MONITOR SERIAL / UART (D11↔DFP 9600 · D6→GPIO20 115200 bps)</span>
-                  <div class="uart-head-actions">
-                    <button class="uart-btn" id="btnUartClear" type="button">Limpiar</button>
-                    <button class="uart-btn" id="btnUartCollapse" type="button">Colapsar</button>
-                  </div>
-                </div>
-                <div class="uart-log" id="uartLog" aria-live="polite"></div>
+              <div class="book-turn-controls">
+                <button class="btn-outline" id="btnBookPrev" type="button">← Página anterior</button>
+                <div class="book-dots" id="bookDots"></div>
+                <button class="btn-primary" id="btnBookNext" type="button">Pasar página →</button>
               </div>
             </div>
           </article>
         </section>
 
         <!-- ================================================================
-             SECTION 2: INTERACTIVE HARDWARE & SPICE SAFETY SIMULATOR (#hardware)
+             SECTION 5: LAS CUATRO VOCES DE AMARILIS — REPRODUCTOR (#voces)
              ================================================================ -->
-        <section id="hardware" class="wb-section">
+        <section id="voces" class="wb-section" data-companion-section="voces" data-story-mood="book_look" data-companion-note="Aquí guardo mis cuatro voces: mi misterio, mi carta, nuestra lectura y el canto alegre de mi tierra.">
           <div class="section-header">
             <div>
-              <span class="eyebrow">Ingeniería de Circuitos y Auditoría SPICE</span>
-              <h2 class="section-title">Subsistemas de Hardware y Simulador de Fallos Eléctricos</h2>
+              <span class="eyebrow">Audioteca Cultural Sincronizada con Amarilis</span>
+              <h2 class="section-title">Las Cuatro Voces de Amarilis (Relato, Poesía y Canto)</h2>
             </div>
-            <span class="badge badge-safe">Validado ODE RK45 + SPICE3</span>
+            <span class="badge badge-safe" id="audioStatusBadge">4 Pistas Disponibles</span>
           </div>
 
-          <!-- 5 Subsystems Deep-Dive Cards -->
-          <div class="subsystem-grid">
-            <article class="paper-card subsys-card">
-              <span class="pcb-pad tl"></span><span class="pcb-pad br"></span>
-              <span class="subsys-num">01 · CONTROL MAESTRO</span>
-              <h3>Arduino Nano V3 (AVR)</h3>
-              <p>Ejecuta lectura capacitiva con antirrebote de 50 ms (D2–D5), trama binaria DFPlayer (D10/D11), detección BUSY (D12) y envío UART 115200 bps por D6.</p>
-              <div class="subsys-specs">ATmega328P · 5.00V en pin +5V (VIN libre) · 25–30 mA</div>
-            </article>
+          <div class="voces-layout">
+            <!-- Left: 4 Roman Numeral Track Medallions + Custom Audio Controls -->
+            <article class="paper-card player-console-card">
+              <span class="corner-ornament tl"></span><span class="corner-ornament br"></span>
 
-            <article class="paper-card subsys-card">
-              <span class="pcb-pad tl"></span><span class="pcb-pad br"></span>
-              <span class="subsys-num">02 · COPROCESADOR VIDEO</span>
-              <h3>ESP32-C3 SuperMini (RISC-V)</h3>
-              <p>Recibe tramas <code>PLAY/SYNC/PAUSE/MUTE</code> en GPIO20 via divisor 1kΩ+2kΩ (3.333 V), confirma <code>ACK</code> en GPIO21 y elimina deriva de fotogramas.</p>
-              <div class="subsys-specs">160 MHz · IO 3.3V · V_IH ≥ 2.475 V · V_max = 3.60 V</div>
-            </article>
+              <div class="roman-tracks-grid" id="trackCardsGrid">
+                <button class="roman-track-btn active" type="button" data-track="0">
+                  <span class="roman-num">I</span>
+                  <span class="track-meta">
+                    <strong>El Misterio de Amarilis</strong>
+                    <small>Saludo en el Parque · 01:09</small>
+                  </span>
+                </button>
+                <button class="roman-track-btn" type="button" data-track="1">
+                  <span class="roman-num">II</span>
+                  <span class="track-meta">
+                    <strong>La Carta que Cruzó el Océano</strong>
+                    <small>Historia de María · 01:57</small>
+                  </span>
+                </button>
+                <button class="roman-track-btn" type="button" data-track="2">
+                  <span class="roman-num">III</span>
+                  <span class="track-meta">
+                    <strong>Leamos Juntos: Epístola a Belardo</strong>
+                    <small>Lectura guiada · 01:44</small>
+                  </span>
+                </button>
+                <button class="roman-track-btn" type="button" data-track="3">
+                  <span class="roman-num">IV</span>
+                  <span class="track-meta">
+                    <strong>Canto a Amarilis (Tierra del Amor)</strong>
+                    <small>Música festiva · 03:49</small>
+                  </span>
+                </button>
+              </div>
 
-            <article class="paper-card subsys-card">
-              <span class="pcb-pad tl"></span><span class="pcb-pad br"></span>
-              <span class="subsys-num">03 · BUSES SPI + I2C</span>
-              <h3>MicroSD 20 MHz + OLED 800 kHz</h3>
-              <p>Lectura cruda de 1024 B/cuadro en 1.05 ms (SPI GPIO4–7, VCC +5.00V por AMS1117). Volcado SSD1306 I2C 800 kHz (GPIO8–9, VCC 3V3 del ESP32-C3) en 11.54 ms.</p>
-              <div class="subsys-specs">Total 12.94 ms/cuadro · 77.3 FPS máx · 30 FPS estables</div>
-            </article>
+              <!-- Artistic Waveform & Musical Notes Canvas -->
+              <div class="audio-visualizer-box">
+                <canvas id="culturalWaveCanvas" width="640" height="110" aria-label="Visualizador artístico de voz y música de Amarilis"></canvas>
+                <div class="wave-caption">
+                  <span id="nowPlayingTitle">Pista I — El Misterio de Amarilis</span>
+                  <span class="mono" id="audioTimeDisplay">00:00 / 01:09</span>
+                </div>
+              </div>
 
-            <article class="paper-card subsys-card">
-              <span class="pcb-pad tl"></span><span class="pcb-pad br"></span>
-              <span class="subsys-num">04 · BOTONERA OCULTA</span>
-              <h3>4× Sensores TTP223 (≤ 3 mm)</h3>
-              <p>Salida CMOS push-pull activa en HIGH con jumpers A/B abiertos (modo momentáneo). Detecta tacto capacitivo bajo panel MDF fresado a ≤ 3.0 mm.</p>
-              <div class="subsys-specs">D2 Play/Stop · D3 Sig · D4 Ant · D5 Mute/Vol+</div>
-            </article>
-
-            <article class="paper-card subsys-card">
-              <span class="pcb-pad tl"></span><span class="pcb-pad br"></span>
-              <span class="subsys-num">05 · POTENCIA Y AUDIO BTL</span>
-              <h3>LM2596 + PAM8610 + 8 Ω</h3>
-              <p>Entrada 12V 2A con switch KCD1 y filtro 1000 µF. LM2596 pre-calibrado a 5.00V + 100 µF local. Acople 2× 1 µF bloquea 1.50 V DC antes del PAM8610 BTL (Vcm = 6.00 V).</p>
-              <div class="subsys-specs">8Ω: 6.244 W/ch · 1.392 A PASS · Prohibido OUT- a GND</div>
-            </article>
-          </div>
-
-          <!-- 3 Interactive Electrical Fault / Safety Toggles -->
-          <div class="spice-sim-grid">
-            <!-- Toggle 1: Speaker 8 Ohm vs 4 Ohm -->
-            <article class="paper-card fault-card state-safe" id="faultCardSpk">
-              <div class="toolbar-row">
-                <span class="mono" style="font-size:0.72rem;font-weight:700;color:var(--navy);">TEST 1 · IMPEDANCIA PARLANTES</span>
-                <span class="badge badge-safe" id="spkBadge">PASS SEGURO</span>
-              </div>
-              <div class="seg-switch">
-                <button class="seg-btn active-safe" type="button" id="btnSpk8">8 Ω (Recomendado)</button>
-                <button class="seg-btn" type="button" id="btnSpk4">4 Ω (Crítico 100%)</button>
-              </div>
-              <div class="fault-metrics">
-                <div class="fault-metric-box">
-                  <div class="fault-metric-label">Potencia / Canal (32 dB)</div>
-                  <div class="fault-metric-val" id="spkPowerVal">6.244 W/ch</div>
-                </div>
-                <div class="fault-metric-box">
-                  <div class="fault-metric-label">Corriente Total 12V</div>
-                  <div class="fault-metric-val" id="spkCurrVal">1.392 A</div>
-                </div>
-                <div class="fault-metric-box">
-                  <div class="fault-metric-label">Audio Total Estéreo</div>
-                  <div class="fault-metric-val" id="spkTotalVal">12.488 W</div>
-                </div>
-                <div class="fault-metric-box">
-                  <div class="fault-metric-label">Límite Fuente 12V 2A</div>
-                  <div class="fault-metric-val" id="spkLimitVal">69.6% (≤ 2.00 A)</div>
-                </div>
-              </div>
-              <div class="meter-track"><div class="meter-fill" id="spkMeter" style="width:46.4%;background:var(--safe);"></div></div>
-              <p class="fault-note" id="spkNote">
-                Con 8 Ω al 100% de volumen, la corriente en 12 V alcanza 1.392 A (margen seguro bajo 2.00 A, η=87%).
-              </p>
-            </article>
-
-            <!-- Toggle 2: +5V Stabilizer 100uF vs Without 100uF -->
-            <article class="paper-card fault-card state-safe" id="faultCardCap">
-              <div class="toolbar-row">
-                <span class="mono" style="font-size:0.72rem;font-weight:700;color:var(--navy);">TEST 2 · RÁFAGA SPI 20 MHz (+180 mA)</span>
-                <span class="badge badge-safe" id="capBadge">PASS (&lt; 15 mV)</span>
-              </div>
-              <div class="seg-switch">
-                <button class="seg-btn active-safe" type="button" id="btnCapWith">CON 100 µF + 100 nF</button>
-                <button class="seg-btn" type="button" id="btnCapWithout">SIN 100 µF (solo 100 nF)</button>
-              </div>
-              <div class="fault-metrics">
-                <div class="fault-metric-box">
-                  <div class="fault-metric-label">Caída Dinámica (Droop)</div>
-                  <div class="fault-metric-val" id="capDroopVal">14.18 mV</div>
-                </div>
-                <div class="fault-metric-box">
-                  <div class="fault-metric-label">Tensión Mínima Nodo</div>
-                  <div class="fault-metric-val" id="capMinVal">4.9723 V</div>
-                </div>
-                <div class="fault-metric-box">
-                  <div class="fault-metric-label">Caída desde 5.00 V</div>
-                  <div class="fault-metric-val" id="capDrop5Val">27.68 mV</div>
-                </div>
-                <div class="fault-metric-box">
-                  <div class="fault-metric-label">Factor Reducción</div>
-                  <div class="fault-metric-val" id="capFactorVal">18.11×</div>
-                </div>
-              </div>
-              <div class="meter-track"><div class="meter-fill" id="capMeter" style="width:8%;background:var(--safe);"></div></div>
-              <p class="fault-note" id="capNote">
-                El capacitor electrolítico de 100 µF junto al ESP32-C3/MicroSD amortigua la inductancia Dupont (0.35 µH) y evita reinicios por brownout.
-              </p>
-            </article>
-
-            <!-- Toggle 3: Level Shifter D6 -> GPIO20 -->
-            <article class="paper-card fault-card state-safe" id="faultCardDiv">
-              <div class="toolbar-row">
-                <span class="mono" style="font-size:0.72rem;font-weight:700;color:var(--navy);">TEST 3 · NIVEL D6 → GPIO20</span>
-                <span class="badge badge-safe" id="divBadge">PASS (3.333 V)</span>
-              </div>
-              <div class="seg-switch">
-                <button class="seg-btn active-safe" type="button" id="btnDivWith">CON Divisor 1kΩ + 2kΩ</button>
-                <button class="seg-btn" type="button" id="btnDivWithout">SIN Divisor (5V directo)</button>
-              </div>
-              <div class="fault-metrics">
-                <div class="fault-metric-box">
-                  <div class="fault-metric-label">Tensión en GPIO20</div>
-                  <div class="fault-metric-val" id="divVoltVal">3.333 V</div>
-                </div>
-                <div class="fault-metric-box">
-                  <div class="fault-metric-label">Corriente / Inyección ESD</div>
-                  <div class="fault-metric-val" id="divCurrVal">1.67 mA</div>
-                </div>
-                <div class="fault-metric-box">
-                  <div class="fault-metric-label">Ancho Banda RC</div>
-                  <div class="fault-metric-val" id="divBwVal">29.84 MHz</div>
-                </div>
-                <div class="fault-metric-box">
-                  <div class="fault-metric-label">Límite Absoluto ESP32</div>
-                  <div class="fault-metric-val" id="divLimVal">≤ 3.60 V / 10 mA</div>
-                </div>
-              </div>
-              <div class="meter-track"><div class="meter-fill" id="divMeter" style="width:17%;background:var(--safe);"></div></div>
-              <p class="fault-note" id="divNote">
-                R2=1kΩ en serie y R3+R4=2kΩ a GND mantienen GPIO20 en 3.333 V (3.306 V real con R_out AVR), con margen +0.858 V sobre V_IH y subida de 11.0 ns.
-              </p>
-            </article>
-          </div>
-        </section>
-
-        <!-- ================================================================
-             SECTION 3: FLOWCHART & FULL FIRMWARE VIEWER (#firmware)
-             ================================================================ -->
-        <section id="firmware" class="wb-section">
-          <div class="section-header">
-            <div>
-              <span class="eyebrow">Flujo de Ejecución y Código Fuente Íntegro</span>
-              <h2 class="section-title">Diagrama de Flujo Dual-MCU, Protocolo UART y Código Fuente</h2>
-            </div>
-            <span class="badge badge-teal">100% Sin Abreviaciones · 1,211 Líneas Totales</span>
-          </div>
-
-          <!-- Zoomable Flowchart -->
-          <article class="paper-card flowchart-card">
-            <span class="pcb-pad tl"></span><span class="pcb-pad tr"></span>
-            <div class="toolbar-row">
-              <span class="toolbar-title">Figura 4 — Diagrama de Flujo Maestro (Arduino Nano) ↔ Esclavo (ESP32-C3)</span>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="btn-outline" type="button" id="flowZoomOut">− Zoom</button>
-                <button class="btn-outline" type="button" id="flowZoomReset">100%</button>
-                <button class="btn-outline" type="button" id="flowZoomIn">+ Zoom</button>
-                <button class="btn-primary" type="button" id="flowOpenModal">Abrir en Lightbox</button>
-              </div>
-            </div>
-            <div class="flowchart-viewport" id="flowchartViewport">
-              <img
-                id="flowchartImg"
-                src="assets/fig4_diagrama_flujo_dual_mcu.svg"
-                alt="Diagrama de flujo de sincronización Dual-MCU entre Arduino Nano y ESP32-C3"
-                style="width:100%;"
+              <!-- Seekable Progress + Transport Controls -->
+              <input
+                id="audioSeekRange"
+                class="audio-seek-range"
+                type="range"
+                min="0"
+                max="100"
+                value="0"
+                step="0.1"
+                aria-label="Progreso de reproducción"
               />
-            </div>
-          </article>
 
-          <!-- UART Protocol Command Table -->
-          <article class="paper-card">
-            <span class="pcb-pad tl"></span><span class="pcb-pad br"></span>
-            <div class="toolbar-row" style="margin-bottom:10px;">
-              <span class="toolbar-title">Protocolo de Sincronización UART0 (115200 bps · 8N1 · Nano D6 → Divisor → ESP32 GPIO20)</span>
-              <span class="badge badge-navy">Retorno ACK: GPIO21 → Nano D7</span>
-            </div>
-            <div class="table-wrap">
-              <table class="tech-table">
-                <thead>
-                  <tr>
-                    <th>Trama ASCII (TX Nano)</th>
-                    <th>Disparador Hardware</th>
-                    <th>Acción Esclavo ESP32-C3</th>
-                    <th>Confirmación (TX ESP32)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><code>PLAY:&lt;track&gt;</code></td>
-                    <td>Flanco HIGH→LOW en BUSY (D12 &lt; 1.5 ms)</td>
-                    <td>Abre <code>/vid_XX.bin</code>, reinicia timer <code>FRAME_INTERVAL_US</code> y renderiza cuadro 0.</td>
-                    <td><code>ACK:PLAY:01</code></td>
-                  </tr>
-                  <tr>
-                    <td><code>PAUSE</code></td>
-                    <td>Toque corto TTP223 #1 (D2) durante reproducción</td>
-                    <td>Congela video en último cuadro mostrado y superpone insignia <code>drawPauseBadge()</code>.</td>
-                    <td><code>ACK:PAUSE</code></td>
-                  </tr>
-                  <tr>
-                    <td><code>RESUME</code></td>
-                    <td>Toque corto TTP223 #1 (D2) estando pausado</td>
-                    <td>Reanuda reproducción inmediata desde el cuadro actual eliminando insignia de pausa.</td>
-                    <td><code>ACK:RESUME</code></td>
-                  </tr>
-                  <tr>
-                    <td><code>STOP</code></td>
-                    <td>Toque largo D2 (≥ 800 ms) o fin de pista (BUSY HIGH)</td>
-                    <td>Cierra archivo <code>.bin</code> y muestra pantalla <code>REPRODUCTOR LISTO / ESPERANDO AUDIO</code>.</td>
-                    <td><code>ACK:STOP</code></td>
-                  </tr>
-                  <tr>
-                    <td><code>MUTE</code> / <code>MUTE:0|1</code></td>
-                    <td>Toque corto TTP223 #4 (D5)</td>
-                    <td>Alterna bandera <code>isMuted</code> y dibuja icono altavoz+X 14×11 en esquina superior derecha.</td>
-                    <td><code>ACK:MUTE</code></td>
-                  </tr>
-                  <tr>
-                    <td><code>SYNC:&lt;track&gt;:&lt;ms&gt;</code></td>
-                    <td>Temporizador maestro cada <code>1000 ms</code></td>
-                    <td>Calcula <code>targetFrame</code>; si desfase ≥ 2 cuadros corrige puntero evitando deriva.</td>
-                    <td><code>ACK:SYNC:01:1000</code></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </article>
-
-          <!-- Full Code Viewer (PRUÉBALO / CÓDIGO FUENTE) -->
-          <article class="paper-card code-viewer-card" id="codeViewerCard">
-            <div class="code-toolbar">
-              <div class="code-tabs" role="tablist">
-                <button class="code-tab-btn active" type="button" data-codekey="nano">firmware_maestro_nano.ino</button>
-                <button class="code-tab-btn" type="button" data-codekey="esp32">firmware_esclavo_esp32c3.ino</button>
-                <button class="code-tab-btn" type="button" data-codekey="spice">reproductor_multimedia_amarilis.cir</button>
-              </div>
-              <div class="code-actions">
-                <button class="btn-outline" type="button" id="btnExpandCode">Expandir</button>
-                <button class="btn-primary" type="button" id="btnCopyCode">Copiar código</button>
-              </div>
-            </div>
-            <div class="code-meta-bar">
-              <span id="codeMetaFile">D:\AntGra\Proteus\nuevo resultado\firmware_maestro_nano.ino</span>
-              <span id="codeMetaStats">C++ / Arduino AVR · 537 líneas · Íntegro</span>
-            </div>
-            <div class="code-scroll" id="codeScroll">
-              <table class="code-table" id="codeTable"></table>
-            </div>
-          </article>
-        </section>
-
-        <!-- ================================================================
-             SECTION 4: PROTEUS SIMULATION & WIRING GALLERY (#simulacion)
-             ================================================================ -->
-        <section id="simulacion" class="wb-section">
-          <div class="section-header">
-            <div>
-              <span class="eyebrow">Esquemáticos Proteus 8.13, Fritzing y Diagramas SPICE</span>
-              <h2 class="section-title">Galería de Simulación y Cableado Físico (9 Láminas)</h2>
-            </div>
-            <div class="filter-pills" id="galleryFilters">
-              <button class="filter-btn active" type="button" data-filter="all">Todos (9)</button>
-              <button class="filter-btn" type="button" data-filter="proteus">Proteus (3)</button>
-              <button class="filter-btn" type="button" data-filter="fisica">Conexión Física (2)</button>
-              <button class="filter-btn" type="button" data-filter="spice">Diagramas SPICE (4)</button>
-            </div>
-          </div>
-
-          <div class="gallery-grid" id="galleryGrid"></div>
-        </section>
-
-        <!-- ================================================================
-             SECTION 5: RESULTS, METRICS, BOM & CONCLUSIONS (#resultados)
-             ================================================================ -->
-        <section id="resultados" class="wb-section">
-          <div class="section-header">
-            <div>
-              <span class="eyebrow">Evidencia Cuantitativa y Presupuesto Auditado</span>
-              <h2 class="section-title">Resultados SPICE, Comparativa Arquitectónica y BOM (23 Ítems)</h2>
-            </div>
-            <span class="badge badge-safe">TOTAL VALIDADO: S/ 235.50</span>
-          </div>
-
-          <!-- 6 SPICE PASS Rule Cards -->
-          <div class="rules-grid" id="rulesGrid"></div>
-
-          <!-- Performance Chart + Monolithic vs Dual-MCU Comparison Table -->
-          <div class="results-split">
-            <article class="paper-card">
-              <span class="pcb-pad tl"></span><span class="pcb-pad br"></span>
-              <div class="toolbar-row" style="margin-bottom:10px;">
-                <span class="toolbar-title">Figura 5 — Métricas SPICE de Potencia, Droop 5V y Rendimiento</span>
-                <span class="badge badge-teal">Clic para ampliar</span>
-              </div>
-              <div class="chart-preview-box" id="chartPreviewBtn">
-                <img
-                  src="assets/fig5_metricas_spice_rendimiento.png"
-                  alt="Gráfico de métricas SPICE de potencia, caída 5V y rendimiento de fotogramas"
-                />
-              </div>
-            </article>
-
-            <article class="paper-card">
-              <span class="pcb-pad tl"></span><span class="pcb-pad br"></span>
-              <div class="toolbar-row" style="margin-bottom:10px;">
-                <span class="toolbar-title">Comparativa: Monolítico vs Dual-MCU (Maestro-Esclavo)</span>
-                <span class="badge badge-safe">Arquitectura Elegida</span>
-              </div>
-              <div class="table-wrap">
-                <table class="tech-table">
-                  <thead>
-                    <tr>
-                      <th>Criterio Técnico</th>
-                      <th>Monolítico (1 MCU AVR)</th>
-                      <th>Dual-MCU (Nano + ESP32-C3)</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><strong>Tasa de Video OLED</strong></td>
-                      <td>Limitada (&lt; 8 FPS por RAM 2 KB y SPI/I2C lento)</td>
-                      <td><strong>77.3 FPS máx / 30 FPS estables</strong> (12.94 ms/cuadro)</td>
-                    </tr>
-                    <tr>
-                      <td><strong>Aislamiento de Buses</strong></td>
-                      <td>Contención entre polling táctil, UART MP3 y SD</td>
-                      <td><strong>Desacoplado</strong>: Nano audio/táctil · ESP32 SPI 20MHz + I2C 800kHz</td>
-                    </tr>
-                    <tr>
-                      <td><strong>Sincronía Audio-Video</strong></td>
-                      <td>Deriva acumulativa sin buffer de cuadro</td>
-                      <td><strong>1.05 ms</strong> flanco BUSY→D12 + <code>SYNC</code> cada 1000 ms</td>
-                    </tr>
-                    <tr>
-                      <td><strong>Almacenamiento FAT32</strong></td>
-                      <td>Contienda lectura MP3 + cuadros en 1 SD</td>
-                      <td><strong>Doble MicroSD</strong> independiente (Audio MP3 / Video .BIN)</td>
-                    </tr>
-                    <tr>
-                      <td><strong>Seguridad de Niveles</strong></td>
-                      <td>Riesgo sobrebus 5V en OLED/SD</td>
-                      <td>Divisor <strong>1kΩ+2kΩ (3.333V)</strong> + OLED <strong>3V3</strong> + <strong>100µF</strong> local</td>
-                    </tr>
-                    <tr>
-                      <td><strong>Costo Total Validado</strong></td>
-                      <td>S/ 192.50 (solo audio sin video fluido)</td>
-                      <td><strong>S/ 235.50</strong> (+S/ 43.00 expansión RISC-V + OLED)</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </article>
-          </div>
-
-          <!-- Searchable / Filterable 23-Item BOM Table -->
-          <article class="paper-card">
-            <span class="pcb-pad tl"></span><span class="pcb-pad tr"></span>
-            <span class="pcb-pad bl"></span><span class="pcb-pad br"></span>
-
-            <div class="bom-controls" style="margin-bottom:14px;">
-              <div>
-                <span class="toolbar-title">Presupuesto Detallado BOM (23 Ítems · Soles Peruanos S/)</span>
-                <div class="mono" style="font-size:0.73rem;color:var(--muted);margin-top:3px;">
-                  Sistema Base: <strong>S/ 192.50</strong> (19 ítems) + Expansión Video: <strong>S/ 43.00</strong> (4 ítems) = <strong>S/ 235.50</strong>
+              <div class="audio-transport-row">
+                <div class="transport-buttons">
+                  <button class="btn-outline btn-sm" id="btnAudioPrev" type="button" title="Pista anterior">⏮ Anterior</button>
+                  <button class="btn-primary" id="btnAudioPlayPause" type="button">▶ Reproducir</button>
+                  <button class="btn-outline btn-sm" id="btnAudioStop" type="button" title="Detener">■ Detener</button>
+                  <button class="btn-outline btn-sm" id="btnAudioNext" type="button" title="Siguiente pista">Siguiente ⏭</button>
+                </div>
+                <div class="volume-control-wrap">
+                  <button class="btn-outline btn-sm" id="btnAudioMute" type="button" title="Silenciar">🔊</button>
+                  <input id="audioVolRange" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Volumen" />
                 </div>
               </div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-                <div class="filter-pills" id="bomFilters">
-                  <button class="filter-btn active" type="button" data-bomcat="all">Todos (23)</button>
-                  <button class="filter-btn" type="button" data-bomcat="base">Sistema Base (19)</button>
-                  <button class="filter-btn" type="button" data-bomcat="video">Video (4)</button>
-                </div>
-                <input
-                  id="bomSearch"
-                  class="search-input"
-                  type="search"
-                  placeholder="Buscar componente o pin..."
-                  aria-label="Buscar en tabla BOM"
-                />
-              </div>
-            </div>
 
-            <div class="table-wrap">
-              <table class="tech-table" id="bomTable">
-                <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>Categoría</th>
-                    <th>Componente / Material</th>
-                    <th>Especificación Verificada</th>
-                    <th>Cant.</th>
-                    <th style="text-align:right;">P. Unit (S/)</th>
-                    <th style="text-align:right;">Subtotal (S/)</th>
-                  </tr>
-                </thead>
-                <tbody id="bomTableBody"></tbody>
-              </table>
-            </div>
+              <audio id="culturalAudio" preload="metadata"></audio>
+            </article>
 
-            <div class="kpi-grid" style="margin-top:14px;">
-              <div class="kpi-pill">
-                <span class="kpi-label">Auditoría Resistencias 1kΩ</span>
-                <span class="kpi-value">4 / 4 Usadas</span>
-                <span class="kpi-sub">R1 UART DFP + R2/R3/R4 divisor (0 repuesto)</span>
+            <!-- Right: Live Synchronized Libreto / Lyrics Panel -->
+            <article class="paper-card libreto-card">
+              <span class="corner-ornament tl"></span><span class="corner-ornament tr"></span>
+              <span class="corner-ornament bl"></span><span class="corner-ornament br"></span>
+
+              <div class="toolbar-row" style="margin-bottom: 10px;">
+                <span class="toolbar-title" id="libretoHeaderTitle">Libreto Vivo Sincronizado</span>
+                <span class="badge badge-teal" id="libretoMoodBadge">SALUDO</span>
               </div>
-              <div class="kpi-pill">
-                <span class="kpi-label">Verificación LM2596</span>
-                <span class="kpi-value">5.00 V Pre-calibrado</span>
-                <span class="kpi-sub">Medir antes de conectar Nano/ESP32/SD</span>
-              </div>
-              <div class="kpi-pill">
-                <span class="kpi-label">Polaridad Acople 1 µF</span>
-                <span class="kpi-value">(+) Hacia DAC_L/R</span>
-                <span class="kpi-sub">Bloquea 1.50V DC a -0.00063V DC</span>
-              </div>
-              <div class="kpi-pill">
-                <span class="kpi-label">Topología BTL PAM8610</span>
-                <span class="kpi-value">Vcm = 6.00 V DC</span>
-                <span class="kpi-sub">Nunca unir OUTL- / OUTR- a GND</span>
-              </div>
-            </div>
-          </article>
+
+              <div class="libreto-scroll" id="libretoContainer" aria-live="polite"></div>
+            </article>
+          </div>
         </section>
 
         <!-- ================================================================
-             SECTION 6: EQUIPO DE TRABAJO & FOOTER (#equipo)
+             SECTION 6: AMARILIS Y HUÁNUCO — IDENTIDAD Y TRADICIÓN (#cultura)
              ================================================================ -->
-        <section id="equipo" class="wb-section">
+        <section id="cultura" class="wb-section" data-companion-section="cultura" data-story-mood="happy" data-companion-note="¡Qué orgullo ver mi nombre en este distrito hermoso de flores, lagunas, carnaval y gente valiente!">
           <div class="section-header">
             <div>
-              <span class="eyebrow">Universidad de Huánuco · Facultad de Ingeniería</span>
-              <h2 class="section-title">Equipo de Trabajo y Ficha Académica</h2>
+              <span class="eyebrow">Territorio, Naturaleza y Cultura Viva</span>
+              <h2 class="section-title">Amarilis: Tierra de Poesía, Salud, Lagunas y Carnaval</h2>
             </div>
-            <span class="badge badge-navy">IV Ciclo · 2026</span>
+            <span class="badge badge-navy">Distrito de Amarilis · Huánuco</span>
           </div>
 
+          <div class="culture-grid">
+            <article class="paper-card culture-card">
+              <span class="corner-ornament tl"></span><span class="corner-ornament br"></span>
+              <div class="culture-vignette">
+                <svg viewBox="0 0 80 56" aria-hidden="true">
+                  <rect width="80" height="56" rx="8" fill="#efe3d1"/>
+                  <path d="M12 46 Q40 24 68 46" fill="#9cb588"/>
+                  <circle cx="28" cy="24" r="10" fill="#467d6c"/>
+                  <circle cx="52" cy="22" r="12" fill="#528d79"/>
+                  <rect x="26" y="32" width="4" height="12" fill="#5c4230"/>
+                  <rect x="50" y="31" width="4" height="13" fill="#5c4230"/>
+                  <circle cx="40" cy="14" r="4" fill="#f0a53a"/>
+                </svg>
+                <div>
+                  <span class="culture-tag">PAUCARBAMBA</span>
+                  <h3>Parque de la Salud Nérida Mori de Fernández</h3>
+                </div>
+              </div>
+              <p>
+                Corazón verde del distrito en Paucarbamba, donde árboles frondosos, aire puro, deporte y encuentro familiar conviven
+                con la memoria literaria de Amarilis: un espacio donde cuerpo y espíritu se encuentran con la poesía.
+              </p>
+            </article>
+
+            <article class="paper-card culture-card">
+              <span class="corner-ornament tl"></span><span class="corner-ornament br"></span>
+              <div class="culture-vignette">
+                <svg viewBox="0 0 80 56" aria-hidden="true">
+                  <rect width="80" height="56" rx="8" fill="#efe3d1"/>
+                  <path d="M0 34 L22 14 L44 30 L62 12 L80 34 V56 H0 Z" fill="#5d8279"/>
+                  <ellipse cx="40" cy="43" rx="28" ry="8" fill="#1aa3a1" opacity="0.75"/>
+                  <path d="M22 43 Q40 39 58 43" stroke="#f9f2e5" stroke-width="1.5" fill="none"/>
+                </svg>
+                <div>
+                  <span class="culture-tag">PAISAJES ALTOANDINOS</span>
+                  <h3>Lagunas de Parqueincho y Mancapozo</h3>
+                </div>
+              </div>
+              <p>
+                Celebradas en el canto tradicional de Amarilis, estas lagunas cristalinas y los miradores del valle custodian la
+                biodiversidad andina, los cielos despejados de Huánuco y las rutas culturales que enlazan historia y naturaleza.
+              </p>
+            </article>
+
+            <article class="paper-card culture-card">
+              <span class="corner-ornament tl"></span><span class="corner-ornament br"></span>
+              <div class="culture-vignette">
+                <svg viewBox="0 0 80 56" aria-hidden="true">
+                  <rect width="80" height="56" rx="8" fill="#efe3d1"/>
+                  <circle cx="28" cy="28" r="10" fill="#e5533d"/>
+                  <circle cx="28" cy="28" r="4" fill="#fbd27a"/>
+                  <text x="48" y="34" font-size="22" fill="#18213d">♫</text>
+                  <circle cx="56" cy="14" r="4" fill="#1aa3a1"/>
+                </svg>
+                <div>
+                  <span class="culture-tag">TRADICIÓN FESTIVA</span>
+                  <h3>Flores del Arcoíris, Música y Carnaval</h3>
+                </div>
+              </div>
+              <p>
+                Entre las coplas del <em>«Vamos a Amarilis, vamos a mi tierra a bailar el carnaval»</em> y el aroma de sus calles
+                pintorescas, el distrito canta su alegría con comparsas, quenas, guitarras y flores que evocan la belleza del valle.
+              </p>
+            </article>
+
+            <article class="paper-card culture-card">
+              <span class="corner-ornament tl"></span><span class="corner-ornament br"></span>
+              <div class="culture-vignette">
+                <svg viewBox="0 0 80 56" aria-hidden="true">
+                  <rect width="80" height="56" rx="8" fill="#efe3d1"/>
+                  <path d="M16 38 Q28 32 40 39 Q52 32 64 38 L64 20 Q52 15 40 22 Q28 15 16 20 Z" fill="#fffaf0" stroke="#18213d" stroke-width="1.8"/>
+                  <line x1="40" y1="22" x2="40" y2="39" stroke="#18213d" stroke-width="1.5"/>
+                  <text x="40" y="13" text-anchor="middle" font-size="8" font-weight="700" fill="#18213d">1982</text>
+                </svg>
+                <div>
+                  <span class="culture-tag">IDENTIDAD CÍVICA</span>
+                  <h3>Distrito Bautizado en Honor a la Poetisa</h3>
+                </div>
+              </div>
+              <p>
+                Creado oficialmente el <strong>1 de junio de 1982</strong>, el distrito de Amarilis lleva con orgullo el seudónimo de la
+                autora de la <em>Epístola a Belardo</em>, reconociendo a una comunidad amable, emprendedora y valiente.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 7: POSTAL POÉTICA Y HOMENAJE CULTURAL (#homenaje)
+             ================================================================ -->
+        <section id="homenaje" class="wb-section" data-companion-section="homenaje" data-story-mood="wink" data-companion-note="Gracias por caminar conmigo... Llévate uno de mis versos guardado en tu corazón. ¡Hasta pronto!">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Recuerdo Literario y Créditos Culturales</span>
+              <h2 class="section-title">Guarda un Verso de Amarilis &amp; Homenaje</h2>
+            </div>
+            <span class="badge badge-teal">Postal Poética</span>
+          </div>
+
+          <!-- Interactive Poetic Postcard Generator -->
+          <article class="paper-card postcard-generator-card">
+            <span class="corner-ornament tl"></span><span class="corner-ornament tr"></span>
+            <span class="corner-ornament bl"></span><span class="corner-ornament br"></span>
+
+            <div class="postcard-inner">
+              <div class="postcard-preview" id="postcardPreview">
+                <span class="postcard-stamp">HUÁNUCO · 1621</span>
+                <blockquote class="postcard-verse" id="postcardVerseText">
+                  «Tanto como la vista, la noticia de grandes cosas suele las más veces al alma tiernamente aficionarla.»
+                </blockquote>
+                <div class="postcard-author" id="postcardVerseRef">— Amarilis, <em>Epístola a Belardo</em> (Estancia I)</div>
+              </div>
+
+              <div class="postcard-actions">
+                <p style="margin:0 0 12px;font-size:0.95rem;">
+                  Inspírate con una frase o verso de la poetisa huanuqueña y compártelo para mantener viva su memoria cultural.
+                </p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button class="btn-primary" id="btnNextPostcard" type="button">✦ Descubrir otro verso</button>
+                  <button class="btn-outline" id="btnCopyPostcard" type="button">📋 Copiar verso</button>
+                </div>
+                <span class="copy-toast" id="copyToast" aria-live="polite"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cultural Initiative Team Cards (Zero Technical Jargon) -->
           <div class="team-grid">
             <article class="paper-card member-card">
-              <span class="pcb-pad tl"></span><span class="pcb-pad br"></span>
+              <span class="corner-ornament tl"></span><span class="corner-ornament br"></span>
               <div class="member-avatar">MR</div>
               <h3>Mendoza Ramos Jhiré Aarón</h3>
-              <span class="member-role">ARQUITECTURA HARDWARE &amp; POTENCIA</span>
-              <p class="member-desc">Diseño de etapa de alimentación 12V→5V LM2596, auditoría de parlantes BTL 8Ω y validación eléctrica SPICE.</p>
+              <span class="member-role">GESTIÓN CULTURAL Y DISEÑO</span>
+              <p class="member-desc">Coordinación de la propuesta cultural y preservación del relato histórico de Amarilis en el parque.</p>
             </article>
 
             <article class="paper-card member-card">
-              <span class="pcb-pad tl"></span><span class="pcb-pad br"></span>
+              <span class="corner-ornament tl"></span><span class="corner-ornament br"></span>
               <div class="member-avatar">SR</div>
               <h3>Sudario Ramos Andres Valois</h3>
-              <span class="member-role">FIRMWARE DUAL-MCU &amp; SIMULACIÓN</span>
-              <p class="member-desc">Desarrollo de firmware maestro AVR / esclavo RISC-V, protocolo UART 115200 bps y análisis transitorio ODE/SPICE.</p>
+              <span class="member-role">EXPERIENCIA INTERACTIVA Y GUION</span>
+              <p class="member-desc">Narrativa digital, curaduría de las voces literarias y experiencia interactiva para los visitantes.</p>
             </article>
 
             <article class="paper-card member-card">
-              <span class="pcb-pad tl"></span><span class="pcb-pad br"></span>
+              <span class="corner-ornament tl"></span><span class="corner-ornament br"></span>
               <div class="member-avatar">BR</div>
               <h3>Berrios Rios Santiago</h3>
-              <span class="member-role">ESQUEMÁTICO PROTEUS &amp; CABLEADO</span>
-              <p class="member-desc">Captura esquemática en Proteus 8.13, mapa de conexión física en protoboard y control de niveles lógicos 5V↔3.3V.</p>
+              <span class="member-role">ESCENOGRAFÍA Y PATRIMONIO</span>
+              <p class="member-desc">Integración artística del libro iluminado y rescate visual de la estética colonial huanuqueña.</p>
             </article>
 
             <article class="paper-card member-card">
-              <span class="pcb-pad tl"></span><span class="pcb-pad br"></span>
+              <span class="corner-ornament tl"></span><span class="corner-ornament br"></span>
               <div class="member-avatar">PC</div>
               <h3>Ponce Custodio Astrid</h3>
-              <p class="member-role" style="margin:0;">INTERFAZ CULTURAL &amp; DOCUMENTACIÓN</p>
-              <p class="member-desc">Curaduría multimedia de Amarilis, pruebas táctiles TTP223 bajo MDF ≤ 3 mm y consolidación del informe técnico.</p>
+              <span class="member-role">INVESTIGACIÓN LITERARIA Y VOZ</span>
+              <p class="member-desc">Documentación biográfica sobre María de Rojas y Garay, libreto poético y difusión cultural.</p>
             </article>
           </div>
 
           <article class="paper-card academic-banner">
             <div>
-              <div class="eyebrow" style="margin-bottom:4px;">Programa Académico de Ingeniería de Sistemas e Informática</div>
-              <h3 style="font-size:1.2rem;">Universidad de Huánuco · Facultad de Ingeniería</h3>
-              <p style="margin:4px 0 0;font-size:0.92rem;">
-                Proyecto <strong>"Voces de Amarilis"</strong> — Organización y Arquitectura del Computador / Arquitectura de Computadores (IV Ciclo, 2026)
+              <div class="eyebrow" style="margin-bottom:4px;">Iniciativa Cultural y de Difusión Literaria · Huánuco</div>
+              <h3 style="font-size:1.25rem;">Universidad de Huánuco · Proyecto «Voces de Amarilis»</h3>
+              <p style="margin:4px 0 0;font-size:0.94rem;">
+                Dedicado a difundir la vida, el misterio y la poesía de <strong>Amarilis</strong> entre las familias y visitantes del distrito (2026).
               </p>
             </div>
             <div style="text-align:right;">
-              <div class="mono" style="font-size:0.72rem;color:var(--muted);">DOCENTE DEL CURSO</div>
+              <div class="mono" style="font-size:0.72rem;color:var(--muted);">ASESORÍA ACADÉMICA</div>
               <div style="font-family:var(--font-cond);font-size:1.12rem;font-weight:700;color:var(--navy);">
                 Ing. Mg. Dr. Freddy Ronald Huapaya Condori
               </div>
@@ -931,9 +848,9 @@
       <footer class="wb-footer">
         <div class="footer-inner">
           <div>
-            <strong>Proyecto "Voces de Amarilis"</strong> — Arquitectura de Computadores (IV Ciclo, 2026)<br />
-            Universidad de Huánuco · Facultad de Ingeniería · Ingeniería de Sistemas e Informática<br />
-            Docente: <strong>Ing. Mg. Dr. Freddy Ronald Huapaya Condori</strong>
+            <strong>«Voces de Amarilis» — Homenaje Cultural a María de Rojas y Garay</strong><br />
+            Parque de la Salud Nérida Mori de Fernández · Paucarbamba · Amarilis, Huánuco<br />
+            <em>«Recuerda que Amarilis siempre tendrá un verso guardado para ti.»</em>
           </div>
           <div style="text-align:right;">
             <div class="footer-members">
@@ -941,7 +858,7 @@
               Berrios Rios Santiago · Ponce Custodio Astrid
             </div>
             <div class="mono" style="font-size:0.7rem;color:var(--muted);margin-top:4px;">
-              Workbench Estático Offline · 6/6 Reglas SPICE PASS · BOM S/ 235.50
+              Universidad de Huánuco · Cultura y Poesía Viva · 2026
             </div>
           </div>
         </div>
@@ -949,27 +866,24 @@
     </div>
   </div>
 
-  <!-- Lightbox Modal for Diagrams & Schematics -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
-    <div class="lightbox-bar">
-      <div class="lightbox-title" id="lightboxTitle">Vista de Diagrama</div>
-      <div class="lightbox-controls">
-        <button class="uart-btn" type="button" id="lbPrev">← Anterior</button>
-        <button class="uart-btn" type="button" id="lbNext">Siguiente →</button>
-        <button class="uart-btn" type="button" id="lbZoomOut">− Zoom</button>
-        <button class="uart-btn" type="button" id="lbZoomReset">100%</button>
-        <button class="uart-btn" type="button" id="lbZoomIn">+ Zoom</button>
-        <button class="uart-btn" type="button" id="lbClose" style="background:var(--high);border-color:var(--high);color:#fff;">Cerrar (Esc)</button>
+  <!-- Scroll-Following Animated Amarilis Reading Companion -->
+  <aside id="amarilisCompanion" class="amarilis-companion" aria-label="Amarilis leyendo contigo" aria-hidden="true">
+    <div class="companion-bubble" id="companionBubble">
+      <div class="companion-bubble-head">
+        <span class="companion-mood-tag" id="companionMoodTag">LEYENDO CONTIGO</span>
+        <button class="companion-min-btn" id="btnToggleCompanion" type="button" title="Minimizar o mostrar a Amarilis" aria-label="Minimizar acompañante">—</button>
       </div>
+      <p class="companion-note" id="companionNote">
+        Acércate... Aquí comienza la historia que viajó desde Huánuco hasta Madrid.
+      </p>
     </div>
-    <div class="lightbox-stage">
-      <img id="lightboxImg" src="" alt="Vista ampliada" />
-    </div>
-    <div class="lightbox-desc" id="lightboxDesc"></div>
-  </div>
+    <div id="companionCharacterMount" class="companion-character-mount"></div>
+    <button class="companion-restore-pill" id="btnRestoreCompanion" type="button" hidden>
+      <span>📖 Amarilis leyendo</span>
+    </button>
+  </aside>
 
-  <script src="assets/three.min.js"></script>
-  <script src="scene3d.js"></script>
+  <script src="amarilis-character.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
